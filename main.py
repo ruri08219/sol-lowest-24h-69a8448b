@@ -9,9 +9,12 @@ import os
 ENTRY = "Low $57.85 \u2014 SOL cracks the $58 shelf after today's 2% slide and flushes before Asia wakes up."
 
 def main():
+    line = ENTRY.strip()
+    if not 1 <= len(line) <= 180:
+        raise ValueError(f"entry must be 1-180 chars, got {len(line)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+        f.write(line + "\n")
 
 if __name__ == "__main__":
     main()
